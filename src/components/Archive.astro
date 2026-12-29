@@ -1,28 +1,33 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import type { Language } from '../lib/language';
+import type { Post } from '../lib/posts';
 import BlogLayout from '../layouts/BlogLayout.astro';
 import PostList from './PostList.astro';
 import TopicLinks from './TopicLinks.astro';
 
 interface Props {
   title: string;
-  posts: CollectionEntry<'posts'>[];
+  posts: Post[];
+  language: Language;
   active?: string;
 }
 
-const { title, posts, active } = Astro.props;
+const { title, posts, language, active } = Astro.props;
+const english = language === 'en';
+const description = english ? `${title} on the Pinomaker blog` : `Pinomaker의 ${title} 모음`;
+const count = english ? `${posts.length} ${posts.length === 1 ? 'post' : 'posts'}` : `${posts.length}개의 글`;
 ---
 
-<BlogLayout title={title} description={`Pinomaker의 ${title} 모음`}>
+<BlogLayout title={title} description={description} language={language} pagePath={active ? `archive/${active}/` : 'archive/'}>
   <div class="archive">
     <header class="archive-heading">
       <h1>{title}</h1>
-      <p>{posts.length}개의 글</p>
-      <TopicLinks active={active} includeAll />
+      <p>{count}</p>
+      <TopicLinks language={language} active={active} includeAll />
     </header>
     <section aria-labelledby="archive-posts">
-      <h2 id="archive-posts" class="visually-hidden">글 목록</h2>
-      <PostList posts={posts} />
+      <h2 id="archive-posts" class="visually-hidden">{english ? 'Posts' : '글 목록'}</h2>
+      <PostList language={language} posts={posts} />
     </section>
   </div>
 </BlogLayout>

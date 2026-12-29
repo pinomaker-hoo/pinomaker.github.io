@@ -1,43 +1,14 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
-import BlogLayout from '../../layouts/BlogLayout.astro';
+import type { InferGetStaticPropsType } from 'astro';
+import Article from '../../components/Article.astro';
+import { getPostPaths } from '../../lib/posts';
 
-export async function getStaticPaths() {
-  return (await getCollection('posts')).map((post) => ({
-    params: { slug: post.id },
-    props: { post },
-  }));
+export function getStaticPaths() {
+  return getPostPaths('ko');
 }
 
-interface Props {
-  post: CollectionEntry<'posts'>;
-}
-
-const { post } = Astro.props;
-const { title, description, pubDate, category, tags, tistoryId } = post.data;
-const { Content } = await render(post);
-const date = new Intl.DateTimeFormat('ko-KR', {
-  dateStyle: 'medium',
-  timeZone: 'Asia/Seoul',
-}).format(pubDate);
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { post, hasTranslation } = Astro.props;
 ---
 
-<BlogLayout title={title} description={description} publishedAt={pubDate}>
-  <article class="article">
-    <a class="back-link" href={`${import.meta.env.BASE_URL}archive/`}>← 글 목록</a>
-    <header class="article-heading">
-      <time datetime={pubDate.toISOString()}>{date}</time>
-      {category && <span class="article-category">{category}</span>}
-      <h1>{title}</h1>
-      {tistoryId === undefined && <p>{description}</p>}
-    </header>
-    <div class="prose">
-      <Content />
-    </div>
-    {tags && tags.length > 0 && (
-      <ul class="article-tags" aria-label="태그">
-        {tags.map((tag) => <li>#{tag}</li>)}
-      </ul>
-    )}
-  </article>
-</BlogLayout>
+<Article post={post} hasTranslation={hasTranslation} language="ko" />

@@ -1,18 +1,25 @@
 ---
+import { localPath, type Language } from '../lib/language';
 import { topics } from '../lib/posts';
 
 interface Props {
+  language: Language;
   active?: string;
   includeAll?: boolean;
 }
 
-const { active, includeAll = false } = Astro.props;
-const archive = `${import.meta.env.BASE_URL}archive/`;
+const { language, active, includeAll = false } = Astro.props;
+const english = language === 'en';
+const archive = localPath(language, 'archive/');
 ---
 
-<nav class="topic-links" aria-label="글 주제">
-  {includeAll && <a href={archive} aria-current={active === undefined ? 'page' : undefined}>전체</a>}
-  {topics.map(({ slug, label }) => (
-    <a href={`${archive}${slug}/`} aria-current={active === slug ? 'page' : undefined}>{label}</a>
+<nav class="topic-links" aria-label={english ? 'Post topics' : '글 주제'}>
+  {includeAll && (
+    <a href={archive} aria-current={active === undefined ? 'page' : undefined}>{english ? 'All' : '전체'}</a>
+  )}
+  {topics.map((topic) => (
+    <a href={`${archive}${topic.slug}/`} aria-current={active === topic.slug ? 'page' : undefined}>
+      {topic[language]}
+    </a>
   ))}
 </nav>

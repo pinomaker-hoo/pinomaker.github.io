@@ -1,22 +1,14 @@
 ---
 import type { InferGetStaticPropsType } from 'astro';
 import Archive from '../../components/Archive.astro';
-import { getPosts, topics } from '../../lib/posts';
+import { getTopicPaths } from '../../lib/posts';
 
-export async function getStaticPaths() {
-  const posts = await getPosts();
-  return topics.map(({ slug, label, prefix }) => ({
-    params: { topic: slug },
-    props: {
-      label,
-      slug,
-      posts: posts.filter(({ data }) => data.category?.split('/')[0] === prefix),
-    },
-  }));
+export function getStaticPaths() {
+  return getTopicPaths('ko');
 }
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { label, slug, posts } = Astro.props;
 ---
 
-<Archive title={label} active={slug} posts={posts} />
+<Archive title={label} active={slug} posts={posts} language="ko" />

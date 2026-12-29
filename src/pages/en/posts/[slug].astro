@@ -1,0 +1,14 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import Article from '../../../components/Article.astro';
+import { getPostPaths } from '../../../lib/posts';
+
+export function getStaticPaths() {
+  return getPostPaths('en');
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { post, hasTranslation } = Astro.props;
+---
+
+<Article post={post} hasTranslation={hasTranslation} language="en" />

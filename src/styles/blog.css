@@ -419,3 +419,34 @@ a:focus-visible {
   .art-spark { top: 79%; font-size: 2.75rem; }
   .home-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 3vw, 1.5rem);
+}
+
+.site-header .language-switch {
+  display: inline-flex;
+  gap: 0;
+  padding: 0.15rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  white-space: nowrap;
+}
+
+.language-switch a {
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.35rem;
+  font-size: 0.75rem;
+}
+
+.language-switch a[aria-current="page"] {
+  background: var(--tint);
+  color: var(--accent);
+}
+
+.article-heading .translation-note {
+  margin-top: 0.85rem;
+  font-size: 0.85rem;
+}

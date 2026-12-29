@@ -1,0 +1,8 @@
+---
+import Archive from '../../../components/Archive.astro';
+import { getPosts } from '../../../lib/posts';
+
+const posts = await getPosts('en');
+---
+
+<Archive title="All posts" posts={posts} language="en" />

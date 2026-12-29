@@ -1,0 +1,101 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import PostList from './PostList.astro';
+import TopicLinks from './TopicLinks.astro';
+import { localPath, type Language } from '../lib/language';
+import { getPosts } from '../lib/posts';
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const english = language === 'en';
+const home = localPath(language);
+const description = english
+  ? 'Developer notes and projects by Inhoo Kim, a software engineer at NextKick.'
+  : 'NextKick에서 일하는 소프트웨어 엔지니어 Inhoo Kim의 개발 기록과 프로젝트.';
+const posts = await getPosts(language);
+const projects = [
+  {
+    name: 'table-spec-sdk',
+    description: english
+      ? 'A TypeScript SDK that turns SQL DDL into table specifications and ER diagrams.'
+      : 'SQL DDL을 테이블 명세서와 ERD로 변환하는 TypeScript SDK.',
+    url: 'https://github.com/pinomaker-hoo/table-spec-sdk',
+  },
+  {
+    name: 'node-optional',
+    description: english
+      ? 'A TypeScript utility for handling values that may be absent.'
+      : '값이 없을 수 있는 상황을 Optional로 다루는 TypeScript 유틸리티.',
+    url: 'https://github.com/pinomaker-hoo/node-optional',
+  },
+  {
+    name: 'all-viewer',
+    description: english
+      ? 'A browser viewer for CSV, Excel, and Word files. Files stay on your device.'
+      : '파일을 서버에 업로드하지 않고 CSV, Excel, Word 문서를 여는 브라우저 뷰어.',
+    url: 'https://github.com/pinomaker-hoo/all-viewer',
+  },
+];
+---
+
+<BlogLayout description={description} language={language} pagePath="">
+  <section class="intro" aria-labelledby="intro-heading">
+    <div class="intro-copy">
+      <div class="intro-profile">
+        <img
+          src={localPath('ko', 'profile.jpg')}
+          alt={english ? 'Pinomaker’s GitHub avatar' : 'Pinomaker의 GitHub 프로필 아바타'}
+          width="48"
+          height="48"
+        />
+        <div>
+          <h1 id="intro-heading">Pinomaker</h1>
+          <p>Inhoo Kim · Software Engineer at NextKick</p>
+        </div>
+      </div>
+      <p class="intro-description">
+        {english ? 'Notes on what I learn and the tools I build.' : '개발하며 배운 것과 만든 도구를 기록합니다.'}
+      </p>
+      <div class="profile-links">
+        <a href="https://github.com/pinomaker-hoo">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/pinomaker/">LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="intro-art" aria-hidden="true">
+      <span class="orbit orbit-outer"></span>
+      <span class="orbit orbit-inner"></span>
+      <span class="art-spark">✦</span>
+    </div>
+  </section>
+
+  <div class="home-grid">
+    <section id="posts" aria-labelledby="posts-heading">
+      <header class="section-heading">
+        <h2 id="posts-heading">{english ? 'Recent posts' : '최근 글'}</h2>
+        <a class="text-link" href={`${home}archive/`}>{english ? 'All posts' : '전체 글'} <span aria-hidden="true">→</span></a>
+      </header>
+      <PostList posts={posts.slice(0, 8)} language={language} />
+    </section>
+
+    <aside class="home-sidebar">
+      <section aria-labelledby="topics-heading">
+        <h2 id="topics-heading">{english ? 'Topics' : '주제별 글'}</h2>
+        <TopicLinks language={language} />
+      </section>
+      <section id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">{english ? 'Projects' : '프로젝트'}</h2>
+        <ul class="project-list">
+          {projects.map(({ name, description, url }) => (
+            <li>
+              <a href={url}>{name} <span aria-hidden="true">↗</span></a>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </aside>
+  </div>
+</BlogLayout>

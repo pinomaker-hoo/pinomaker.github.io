@@ -1,19 +1,26 @@
 ---
 import '../styles/blog.css';
+import { localPath, type Language } from '../lib/language';
 
 interface Props {
   title?: string;
   description: string;
   publishedAt?: Date;
+  language: Language;
+  pagePath: string;
+  hasTranslation?: boolean;
 }
 
-const { title, description, publishedAt } = Astro.props;
+const { title, description, publishedAt, language, pagePath, hasTranslation = true } = Astro.props;
+const english = language === 'en';
 const blogName = 'Pinomaker';
 const author = 'Inhoo Kim';
-const home = import.meta.env.BASE_URL;
+const home = localPath(language);
+const koreanPath = localPath('ko', pagePath);
+const englishPath = localPath('en', pagePath);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const pageTitle = title ? `${title} | ${blogName}` : `${blogName} · ${author}`;
-const profileImage = new URL(`${home}profile.jpg`, Astro.site);
+const profileImage = new URL(localPath('ko', 'profile.jpg'), Astro.site);
 const article = publishedAt && {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -22,26 +29,32 @@ const article = publishedAt && {
   url: canonical.href,
   mainEntityOfPage: canonical.href,
   datePublished: publishedAt.toISOString(),
-  inLanguage: 'ko',
+  inLanguage: language,
   author: { '@type': 'Person', name: author, url: new URL(home, Astro.site).href },
 };
 ---
 
 <!doctype html>
-<html lang="ko">
+<html lang={language}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    {Astro.url.pathname === home && (
+    {!english && pagePath === '' && (
       <meta name="naver-site-verification" content="33936ec3b3e0d32574827112be239c42bd0ca75a" />
     )}
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href={`${home}profile.jpg`} type="image/jpeg" />
+    {hasTranslation && (
+      <>
+        <link rel="alternate" hreflang="ko" href={new URL(koreanPath, Astro.site)} />
+        <link rel="alternate" hreflang="en" href={new URL(englishPath, Astro.site)} />
+      </>
+    )}
+    <link rel="icon" href={localPath('ko', 'profile.jpg')} type="image/jpeg" />
     <title>{pageTitle}</title>
     <meta property="og:site_name" content={blogName} />
     <meta property="og:type" content={article ? 'article' : 'website'} />
-    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:locale" content={english ? 'en_US' : 'ko_KR'} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -51,17 +64,25 @@ const article = publishedAt && {
       <script type="application/ld+json" set:html={JSON.stringify(article).replaceAll('<', '\\u003c')} />
     )}
   </head>
-  <body>
-    <a class="skip-link" href="#content">본문으로 건너뛰기</a>
+  <body data-default-english={!english && pagePath === '' ? englishPath : undefined}>
+    <a class="skip-link" href="#content">{english ? 'Skip to content' : '본문으로 건너뛰기'}</a>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href={home} aria-label="Pinomaker 홈">
+        <a class="brand" href={home} aria-label={english ? 'Pinomaker home' : 'Pinomaker 홈'}>
           <span>{blogName}</span>
         </a>
-        <nav aria-label="주 메뉴">
-          <a href={`${home}archive/`}>글</a>
-          <a href={`${home}#projects`}>프로젝트</a>
-        </nav>
+        <div class="header-controls">
+          <nav aria-label={english ? 'Main menu' : '주 메뉴'}>
+            <a href={`${home}archive/`}>{english ? 'Posts' : '글'}</a>
+            <a href={`${home}#projects`}>{english ? 'Projects' : '프로젝트'}</a>
+          </nav>
+          {hasTranslation && (
+            <nav class="language-switch" aria-label={english ? 'Language' : '언어'}>
+              <a href={koreanPath} lang="ko" hreflang="ko" data-language="ko" aria-current={!english ? 'page' : undefined}>한국어</a>
+              <a href={englishPath} lang="en" hreflang="en" data-language="en" aria-label="English" aria-current={english ? 'page' : undefined}>EN</a>
+            </nav>
+          )}
+        </div>
       </div>
     </header>
     <main id="content" class="container">
@@ -71,5 +92,34 @@ const article = publishedAt && {
       <a href={home}>{blogName}</a>
       <span>Inhoo Kim</span>
     </footer>
+    <script>
+      const preferenceKey = 'pinomaker-language';
+      let savedLanguage: string | null = null;
+      try {
+        savedLanguage = localStorage.getItem(preferenceKey);
+      } catch {
+        // Language links still navigate if storage is unavailable.
+      }
+
+      document.querySelectorAll<HTMLAnchorElement>('a[data-language]').forEach((link) => {
+        link.addEventListener('click', () => {
+          try {
+            localStorage.setItem(preferenceKey, link.dataset.language ?? '');
+          } catch {
+            // Navigation does not depend on saving the selection.
+          }
+        });
+      });
+
+      const englishHome = document.body.dataset.defaultEnglish;
+      if (englishHome) {
+        const browserLocale = new Intl.Locale(navigator.language);
+        const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        const prefersKorean = browserLocale.language === 'ko' || browserLocale.region === 'KR' || timeZone === 'Asia/Seoul';
+        if (savedLanguage === 'en' || (savedLanguage !== 'ko' && !prefersKorean)) {
+          window.location.replace(englishHome + window.location.search + window.location.hash);
+        }
+      }
+    </script>
   </body>
 </html>

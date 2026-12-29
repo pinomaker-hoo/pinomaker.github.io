@@ -1,0 +1,38 @@
+---
+import { render } from 'astro:content';
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { categoryLabel, formatDate, localPath, type Language } from '../lib/language';
+import type { Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+  language: Language;
+  hasTranslation: boolean;
+}
+
+const { post, language, hasTranslation } = Astro.props;
+const { title, description, pubDate, category, tags, tistoryId } = post.data;
+const { Content } = await render(post);
+const english = language === 'en';
+---
+
+<BlogLayout title={title} description={description} publishedAt={pubDate} language={language} pagePath={`posts/${post.id}/`} hasTranslation={hasTranslation}>
+  <article class="article">
+    <a class="back-link" href={localPath(language, 'archive/')}>{english ? '← All posts' : '← 글 목록'}</a>
+    <header class="article-heading">
+      <time datetime={pubDate.toISOString()}>{formatDate(pubDate, language)}</time>
+      {category && <span class="article-category">{categoryLabel(category, language)}</span>}
+      <h1>{title}</h1>
+      {tistoryId === undefined && <p>{description}</p>}
+      {english && <p class="translation-note">Machine-translated from Korean. Code samples are preserved.</p>}
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    {tags && tags.length > 0 && (
+      <ul class="article-tags" aria-label={english ? 'Tags' : '태그'}>
+        {tags.map((tag) => <li>#{tag}</li>)}
+      </ul>
+    )}
+  </article>
+</BlogLayout>

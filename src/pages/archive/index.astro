@@ -2,7 +2,7 @@
 import Archive from '../../components/Archive.astro';
 import { getPosts } from '../../lib/posts';
 
-const posts = await getPosts();
+const posts = await getPosts('ko');
 ---
 
-<Archive title="전체 글" posts={posts} />
+<Archive title="전체 글" posts={posts} language="ko" />
