@@ -1,0 +1,32 @@
+---
+import '../styles/blog.css';
+
+interface Props {
+  title?: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const blogName = 'Pinomaker';
+const home = import.meta.env.BASE_URL;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <title>{title ? `${title} | ${blogName}` : blogName}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a href={home}>{blogName}</a>
+    </header>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
