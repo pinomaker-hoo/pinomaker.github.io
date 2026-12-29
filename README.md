@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-터미널에 표시된 주소에서 블로그를 열 수 있습니다. GitHub Pages의 경로와 동일하게 로컬에서도 `/pinomaker.github.io/`에서 열립니다. 배포용 빌드는 `npm run build`로 확인합니다.
+터미널에 표시된 주소에서 블로그를 열 수 있습니다. 배포용 빌드는 `npm run build`로 확인합니다.
 
 ## 글 작성
 
@@ -29,4 +29,4 @@ Markdown으로 본문을 작성합니다.
 
 ## 배포
 
-GitHub 저장소의 **Settings → Pages → Source**를 **GitHub Actions**로 설정하면 `main`에 푸시할 때 [블로그](https://pinomaker-hoo.github.io/pinomaker.github.io/)가 자동으로 배포됩니다.
+GitHub 저장소의 **Settings → Pages → Source**를 **GitHub Actions**로 설정하면 `main`에 푸시할 때 [블로그](https://pinomaker.dev/)가 자동으로 배포됩니다. 같은 화면의 **Custom domain**은 `pinomaker.dev`로 설정합니다.
