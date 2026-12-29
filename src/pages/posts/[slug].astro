@@ -22,7 +22,7 @@ const date = new Intl.DateTimeFormat('ko-KR', {
 }).format(pubDate);
 ---
 
-<BlogLayout title={title} description={description}>
+<BlogLayout title={title} description={description} publishedAt={pubDate}>
   <article class="article">
     <a class="back-link" href={`${import.meta.env.BASE_URL}#posts`}>← 글 목록</a>
     <header class="article-heading">
