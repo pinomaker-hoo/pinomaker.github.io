@@ -33,6 +33,9 @@ const article = publishedAt && {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    {Astro.url.pathname === home && (
+      <meta name="naver-site-verification" content="33936ec3b3e0d32574827112be239c42bd0ca75a" />
+    )}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={`${home}profile.jpg`} type="image/jpeg" />
     <title>{pageTitle}</title>
