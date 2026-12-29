@@ -23,11 +23,12 @@ const date = new Intl.DateTimeFormat('ko-KR', {
 ---
 
 <BlogLayout title={title} description={description}>
-  <a class="back-link" href={import.meta.env.BASE_URL}>← 글 목록</a>
-  <article>
-    <header class="page-heading">
+  <article class="article">
+    <a class="back-link" href={`${import.meta.env.BASE_URL}#posts`}>← 글 목록</a>
+    <header class="article-heading">
       <time datetime={pubDate.toISOString()}>{date}</time>
       <h1>{title}</h1>
+      <p>{description}</p>
     </header>
     <div class="prose">
       <Content />

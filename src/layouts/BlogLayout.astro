@@ -19,14 +19,29 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <title>{title ? `${title} | ${blogName}` : blogName}</title>
+    <link rel="icon" href={`${home}profile.jpg`} type="image/jpeg" />
+    <title>{title ? `${title} | ${blogName}` : `${blogName} · Inhoo Kim`}</title>
   </head>
   <body>
+    <a class="skip-link" href="#content">본문으로 건너뛰기</a>
     <header class="site-header">
-      <a href={home}>{blogName}</a>
+      <div class="container header-inner">
+        <a class="brand" href={home} aria-label="Pinomaker 홈">
+          <span class="brand-mark" aria-hidden="true">p.</span>
+          <span>{blogName}</span>
+        </a>
+        <nav aria-label="주 메뉴">
+          <a href={`${home}#posts`}>글</a>
+          <a href={`${home}#projects`}>프로젝트</a>
+        </nav>
+      </div>
     </header>
-    <main>
+    <main id="content" class="container">
       <slot />
     </main>
+    <footer class="container site-footer">
+      <a href={home}>{blogName}</a>
+      <span>Inhoo Kim</span>
+    </footer>
   </body>
 </html>
