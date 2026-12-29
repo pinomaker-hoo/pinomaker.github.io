@@ -1,15 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
 import BlogLayout from '../layouts/BlogLayout.astro';
+import PostList from '../components/PostList.astro';
+import TopicLinks from '../components/TopicLinks.astro';
+import { getPosts } from '../lib/posts';
 
+const home = import.meta.env.BASE_URL;
 const description = 'NextKick에서 일하는 소프트웨어 엔지니어 Inhoo Kim의 개발 기록과 프로젝트.';
-const posts = (await getCollection('posts')).sort(
-  (first, second) => second.data.pubDate.getTime() - first.data.pubDate.getTime(),
-);
-const dateFormatter = new Intl.DateTimeFormat('ko-KR', {
-  dateStyle: 'medium',
-  timeZone: 'Asia/Seoul',
-});
+const posts = await getPosts();
 const projects = [
   {
     name: 'table-spec-sdk',
@@ -30,62 +27,53 @@ const projects = [
 ---
 
 <BlogLayout description={description}>
-  <section class="hero" aria-labelledby="hero-heading">
-    <div class="hero-content">
-      <p class="hero-role">Software Engineer</p>
-      <h1 id="hero-heading">Pinomaker<span aria-hidden="true">.</span></h1>
-      <p class="hero-description">안녕하세요, Inhoo Kim입니다.<br />개발하며 배운 것과 만든 도구를 기록합니다.</p>
-      <div class="profile-links">
-        <a class="button button-primary" href="https://github.com/pinomaker-hoo">GitHub <span aria-hidden="true">↗</span></a>
-        <a class="button" href="https://www.linkedin.com/in/pinomaker/">LinkedIn <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-    <div class="profile-card">
-      <img src={`${import.meta.env.BASE_URL}profile.jpg`} alt="Pinomaker의 GitHub 프로필 아바타" width="460" height="460" fetchpriority="high" />
-      <div class="profile-caption">
+  <section class="intro" aria-labelledby="intro-heading">
+    <div class="intro-copy">
+      <div class="intro-profile">
+        <img src={`${home}profile.jpg`} alt="Pinomaker의 GitHub 프로필 아바타" width="48" height="48" />
         <div>
-          <h2>Inhoo Kim</h2>
-          <p>Software Engineer @ NextKick</p>
+          <h1 id="intro-heading">Pinomaker</h1>
+          <p>Inhoo Kim · Software Engineer at NextKick</p>
         </div>
-        <span class="profile-location">Seoul, KR</span>
       </div>
+      <p class="intro-description">개발하며 배운 것과 만든 도구를 기록합니다.</p>
+      <div class="profile-links">
+        <a href="https://github.com/pinomaker-hoo">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/pinomaker/">LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="intro-art" aria-hidden="true">
+      <span class="orbit orbit-outer"></span>
+      <span class="orbit orbit-inner"></span>
+      <span class="art-spark">✦</span>
     </div>
   </section>
 
-  <section id="posts" class="home-section" aria-labelledby="posts-heading">
-    <h2 id="posts-heading">최근 글</h2>
-    {posts.length === 0 ? (
-      <p class="empty-posts">아직 작성한 글이 없습니다.</p>
-    ) : (
-      <ul class="post-list">
-        {posts.map(({ id, data }) => (
-          <li>
-            <a class="post-link" href={`${import.meta.env.BASE_URL}posts/${id}/`}>
-              <time datetime={data.pubDate.toISOString()}>{dateFormatter.format(data.pubDate)}</time>
-              <div>
-                <h3>{data.title}</h3>
-                <p>{data.description}</p>
-              </div>
-              <span class="post-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    )}
-  </section>
+  <div class="home-grid">
+    <section id="posts" aria-labelledby="posts-heading">
+      <header class="section-heading">
+        <h2 id="posts-heading">최근 글</h2>
+        <a class="text-link" href={`${home}archive/`}>전체 글 <span aria-hidden="true">→</span></a>
+      </header>
+      <PostList posts={posts.slice(0, 8)} />
+    </section>
 
-  <section id="projects" class="home-section" aria-labelledby="projects-heading">
-    <h2 id="projects-heading">프로젝트</h2>
-    <ul class="project-grid">
-      {projects.map(({ name, description, url }) => (
-        <li>
-          <a class="project-link" href={url}>
-            <h3>{name}</h3>
-            <span aria-hidden="true">↗</span>
-            <p>{description}</p>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
+    <aside class="home-sidebar">
+      <section aria-labelledby="topics-heading">
+        <h2 id="topics-heading">주제별 글</h2>
+        <TopicLinks />
+      </section>
+      <section id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">프로젝트</h2>
+        <ul class="project-list">
+          {projects.map(({ name, description, url }) => (
+            <li>
+              <a href={url}>{name} <span aria-hidden="true">↗</span></a>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </aside>
+  </div>
 </BlogLayout>

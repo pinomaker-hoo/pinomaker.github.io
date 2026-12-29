@@ -24,7 +24,7 @@ const date = new Intl.DateTimeFormat('ko-KR', {
 
 <BlogLayout title={title} description={description} publishedAt={pubDate}>
   <article class="article">
-    <a class="back-link" href={`${import.meta.env.BASE_URL}#posts`}>← 글 목록</a>
+    <a class="back-link" href={`${import.meta.env.BASE_URL}archive/`}>← 글 목록</a>
     <header class="article-heading">
       <time datetime={pubDate.toISOString()}>{date}</time>
       {category && <span class="article-category">{category}</span>}

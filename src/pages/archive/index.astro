@@ -1,0 +1,8 @@
+---
+import Archive from '../../components/Archive.astro';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+---
+
+<Archive title="전체 글" posts={posts} />

@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  posts: CollectionEntry<'posts'>[];
+}
+
+const { posts } = Astro.props;
+const dateFormatter = new Intl.DateTimeFormat('ko-KR', {
+  dateStyle: 'medium',
+  timeZone: 'Asia/Seoul',
+});
+---
+
+{posts.length === 0 ? (
+  <p class="empty-posts">아직 작성한 글이 없습니다.</p>
+) : (
+  <ul class="post-list">
+    {posts.map(({ id, data }) => (
+      <li>
+        <a class="post-link" href={`${import.meta.env.BASE_URL}posts/${id}/`}>
+          <div class="post-meta">
+            <time datetime={data.pubDate.toISOString()}>{dateFormatter.format(data.pubDate)}</time>
+            {data.category && <span>{data.category.split('/').at(-1)}</span>}
+          </div>
+          <h3>{data.title}</h3>
+          <p>{data.description}</p>
+          <span class="post-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
