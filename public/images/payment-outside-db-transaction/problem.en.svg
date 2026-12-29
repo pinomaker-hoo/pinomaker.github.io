@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="476" viewBox="0 0 800 476" role="img" aria-labelledby="problem-title problem-desc">
+<title id="problem-title">Paying inside a transaction</title>
+<desc id="problem-desc">When saving fails after approval, the database rolls back but the approval at the provider remains.</desc>
+<style>
+:root{--paper:#fdfdfb;--ink:#22283b;--muted:#555e73;--line:#b9c2d6;--accent:#2449a8;--tint:#eaf0ff;--node:#ffffff}
+@media (prefers-color-scheme:dark){:root{--paper:#171a24;--ink:#edf0fa;--muted:#b0bbd5;--line:#4c5876;--accent:#abbeff;--tint:#253355;--node:#1f2433}}
+text{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;font-size:15px;fill:var(--ink)}
+.b{font-weight:700}.m{fill:var(--muted)}.a{fill:var(--accent);font-weight:700}.s{font-size:14px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;font-weight:700}
+.bg{fill:var(--paper)}.node{fill:var(--node);stroke:var(--muted);stroke-width:1.2}.foc{fill:var(--tint);stroke:var(--accent);stroke-width:1.8}
+.in{fill:none;stroke:var(--muted);stroke-width:1}
+.life{stroke:var(--line);stroke-width:1.2;stroke-dasharray:4 4}.tx{fill:var(--tint);stroke:var(--accent);stroke-width:1.2}
+.l{fill:none;stroke:var(--muted);stroke-width:1.5}.d{stroke-dasharray:6 4}.la{fill:none;stroke:var(--accent);stroke-width:1.8}
+.fr{fill:none;stroke:var(--line);stroke-width:1.2}.hm{fill:var(--muted)}.ha{fill:var(--accent)}
+</style>
+<defs><marker id="m" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path class="hm" d="M0 0 9 4 0 8z"/></marker><marker id="a" markerWidth="10" markerHeight="9" refX="9" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path class="ha" d="M0 0 10 4.5 0 9z"/></marker></defs>
+<rect class="bg" width="800" height="476" rx="8"/>
+<line class="life" x1="164" y1="64" x2="164" y2="408"/>
+<rect class="node" x="92" y="24" width="144" height="40" rx="6"/>
+<text x="164" y="49" class="b" text-anchor="middle">Database</text>
+<line class="life" x1="424" y1="64" x2="424" y2="408"/>
+<rect class="node" x="352" y="24" width="144" height="40" rx="6"/>
+<text x="424" y="49" class="b" text-anchor="middle">Server</text>
+<line class="life" x1="684" y1="64" x2="684" y2="408"/>
+<rect class="node" x="612" y="24" width="144" height="40" rx="6"/>
+<text x="684" y="49" class="b" text-anchor="middle">Provider</text>
+<rect class="tx" x="156" y="92" width="16" height="280" rx="2"/>
+<text x="144" y="236" class="a s" text-anchor="end">Transaction</text>
+<path class="l" d="M424 100H173" marker-end="url(#m)"/>
+<text x="294" y="91" class="s" text-anchor="middle">Begin transaction</text>
+<path class="l" d="M424 144H173" marker-end="url(#m)"/>
+<text x="294" y="135" class="s" text-anchor="middle">Save order</text>
+<path class="l" d="M424 188H683" marker-end="url(#m)"/>
+<text x="554" y="179" class="s" text-anchor="middle">Request payment</text>
+<text x="294" y="224" class="m s" text-anchor="middle">While waiting, it holds</text>
+<text x="294" y="244" class="m s" text-anchor="middle">a connection and locks</text>
+<path class="l d" d="M684 272H425" marker-end="url(#m)"/>
+<text x="554" y="263" class="s" text-anchor="middle">Approved</text>
+<path class="l" d="M424 320H173" marker-end="url(#m)"/>
+<text x="294" y="311" class="s" text-anchor="middle">Saving payment fails ✕</text>
+<path class="l" d="M424 364H173" marker-end="url(#m)"/>
+<text x="294" y="355" class="s" text-anchor="middle">Roll back</text>
+<rect class="node" x="84" y="408" width="160" height="44" rx="6"/>
+<text x="164" y="435" class="b" text-anchor="middle">No order record</text>
+<rect class="foc" x="604" y="408" width="160" height="44" rx="6"/>
+<text x="684" y="435" class="a" text-anchor="middle">Still approved</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="604" viewBox="0 0 800 604" role="img" aria-labelledby="solution-title solution-desc">
+<title id="solution-title">Paying outside a transaction</title>
+<desc id="solution-desc">The attempt is committed first, the payment runs without a transaction, the order is saved, and a failed save leads to a refund.</desc>
+<style>
+:root{--paper:#fdfdfb;--ink:#22283b;--muted:#555e73;--line:#b9c2d6;--accent:#2449a8;--tint:#eaf0ff;--node:#ffffff}
+@media (prefers-color-scheme:dark){:root{--paper:#171a24;--ink:#edf0fa;--muted:#b0bbd5;--line:#4c5876;--accent:#abbeff;--tint:#253355;--node:#1f2433}}
+text{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;font-size:15px;fill:var(--ink)}
+.b{font-weight:700}.m{fill:var(--muted)}.a{fill:var(--accent);font-weight:700}.s{font-size:14px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;font-weight:700}
+.bg{fill:var(--paper)}.node{fill:var(--node);stroke:var(--muted);stroke-width:1.2}.foc{fill:var(--tint);stroke:var(--accent);stroke-width:1.8}
+.in{fill:none;stroke:var(--muted);stroke-width:1}
+.life{stroke:var(--line);stroke-width:1.2;stroke-dasharray:4 4}.tx{fill:var(--tint);stroke:var(--accent);stroke-width:1.2}
+.l{fill:none;stroke:var(--muted);stroke-width:1.5}.d{stroke-dasharray:6 4}.la{fill:none;stroke:var(--accent);stroke-width:1.8}
+.fr{fill:none;stroke:var(--line);stroke-width:1.2}.hm{fill:var(--muted)}.ha{fill:var(--accent)}
+</style>
+<defs><marker id="m" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path class="hm" d="M0 0 9 4 0 8z"/></marker><marker id="a" markerWidth="10" markerHeight="9" refX="9" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path class="ha" d="M0 0 10 4.5 0 9z"/></marker></defs>
+<rect class="bg" width="800" height="604" rx="8"/>
+<line class="life" x1="164" y1="64" x2="164" y2="580"/>
+<rect class="node" x="92" y="24" width="144" height="40" rx="6"/>
+<text x="164" y="49" class="b" text-anchor="middle">Database</text>
+<line class="life" x1="424" y1="64" x2="424" y2="580"/>
+<rect class="node" x="352" y="24" width="144" height="40" rx="6"/>
+<text x="424" y="49" class="b" text-anchor="middle">Server</text>
+<line class="life" x1="684" y1="64" x2="684" y2="580"/>
+<rect class="node" x="612" y="24" width="144" height="40" rx="6"/>
+<text x="684" y="49" class="b" text-anchor="middle">Provider</text>
+<rect class="tx" x="156" y="92" width="16" height="20" rx="2"/>
+<rect class="tx" x="156" y="248" width="16" height="20" rx="2"/>
+<rect class="tx" x="156" y="296" width="16" height="28" rx="2"/>
+<rect class="tx" x="156" y="400" width="16" height="20" rx="2"/>
+<rect class="tx" x="156" y="544" width="16" height="20" rx="2"/>
+<text x="144" y="107" class="a s" text-anchor="end">Transaction</text>
+<path class="l" d="M424 102H173" marker-end="url(#m)"/>
+<text x="294" y="93" class="s" text-anchor="middle">1. Save PENDING</text>
+<path class="la" d="M424 152H683" marker-end="url(#a)"/>
+<text x="554" y="143" class="s a" text-anchor="middle">2. Request + idempotency key</text>
+<text x="294" y="182" class="a s" text-anchor="middle">No open transaction</text>
+<path class="l d" d="M684 208H425" marker-end="url(#m)"/>
+<text x="554" y="199" class="s" text-anchor="middle">3. Approved</text>
+<path class="l" d="M424 258H173" marker-end="url(#m)"/>
+<text x="294" y="249" class="s" text-anchor="middle">4. Change to APPROVED</text>
+<path class="l" d="M424 310H173" marker-end="url(#m)"/>
+<text x="294" y="301" class="s" text-anchor="middle">5. Save order and payment</text>
+<rect class="fr" x="24" y="348" width="752" height="232" rx="6"/>
+<text x="40" y="372" class="b s" text-anchor="start">If step 5 fails</text>
+<path class="l" d="M424 410H173" marker-end="url(#m)"/>
+<text x="294" y="401" class="s" text-anchor="middle">6. Change to REFUNDING</text>
+<path class="l" d="M424 458H683" marker-end="url(#m)"/>
+<text x="554" y="449" class="s" text-anchor="middle">7. Request refund</text>
+<path class="l d" d="M684 506H425" marker-end="url(#m)"/>
+<text x="554" y="497" class="s" text-anchor="middle">8. Refunded</text>
+<path class="l" d="M424 554H173" marker-end="url(#m)"/>
+<text x="294" y="545" class="s" text-anchor="middle">9. Change to REFUNDED</text>
+</svg>
