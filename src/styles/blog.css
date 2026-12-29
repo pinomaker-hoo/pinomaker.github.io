@@ -327,7 +327,23 @@ a:focus-visible {
 
 .article-heading p { margin: 0.65rem 0 0; color: var(--muted); }
 
-.prose { line-height: 1.85; }
+.article-category {
+  margin-inline-start: 0.75rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.article-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  color: var(--muted);
+  list-style: none;
+}
+
+.prose { line-height: 1.85; overflow-wrap: anywhere; }
 .prose a { color: var(--accent); }
 .prose :is(h2, h3) { margin-top: 2rem; line-height: 1.35; }
 
@@ -338,6 +354,15 @@ a:focus-visible {
 }
 
 .prose img { max-width: 100%; height: auto; }
+
+.prose figure { margin: 1.5rem 0; }
+.prose .alignCenter { text-align: center; }
+.prose .alignRight { text-align: right; }
+.prose figcaption { color: var(--muted); font-size: 0.9rem; }
+.prose iframe { max-width: 100%; border: 0; }
+.prose .table-scroll { overflow-x: auto; }
+.prose table { border-collapse: collapse; }
+.prose :is(td, th) { padding: 0.35rem 0.6rem; border: 1px solid var(--line); }
 
 .site-footer {
   margin-top: clamp(3rem, 7vw, 5rem);

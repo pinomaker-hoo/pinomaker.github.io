@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  return (await getCollection('posts')).flatMap(({ id, data: { tistoryId } }) =>
+    tistoryId === undefined ? [] : [{ params: { tistoryId: String(tistoryId) }, props: { id } }],
+  );
+}
+
+return Astro.redirect(`${import.meta.env.BASE_URL}posts/${Astro.props.id}/`, 301);
+---

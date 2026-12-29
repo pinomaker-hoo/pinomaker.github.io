@@ -14,11 +14,11 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { title, description, pubDate } = post.data;
+const { title, description, pubDate, category, tags, tistoryId } = post.data;
 const { Content } = await render(post);
 const date = new Intl.DateTimeFormat('ko-KR', {
   dateStyle: 'medium',
-  timeZone: 'UTC',
+  timeZone: 'Asia/Seoul',
 }).format(pubDate);
 ---
 
@@ -27,11 +27,17 @@ const date = new Intl.DateTimeFormat('ko-KR', {
     <a class="back-link" href={`${import.meta.env.BASE_URL}#posts`}>← 글 목록</a>
     <header class="article-heading">
       <time datetime={pubDate.toISOString()}>{date}</time>
+      {category && <span class="article-category">{category}</span>}
       <h1>{title}</h1>
-      <p>{description}</p>
+      {tistoryId === undefined && <p>{description}</p>}
     </header>
     <div class="prose">
       <Content />
     </div>
+    {tags && tags.length > 0 && (
+      <ul class="article-tags" aria-label="태그">
+        {tags.map((tag) => <li>#{tag}</li>)}
+      </ul>
+    )}
   </article>
 </BlogLayout>

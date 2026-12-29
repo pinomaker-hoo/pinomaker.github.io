@@ -8,7 +8,7 @@ const posts = (await getCollection('posts')).sort(
 );
 const dateFormatter = new Intl.DateTimeFormat('ko-KR', {
   dateStyle: 'medium',
-  timeZone: 'UTC',
+  timeZone: 'Asia/Seoul',
 });
 const projects = [
   {

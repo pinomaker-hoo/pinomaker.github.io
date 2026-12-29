@@ -8,6 +8,9 @@ const posts = defineCollection({
     title: z.string(),
     description: z.string(),
     pubDate: z.coerce.date(),
+    category: z.string().optional(),
+    tags: z.array(z.string()).optional(),
+    tistoryId: z.number().int().positive().optional(),
   }),
 });
 
