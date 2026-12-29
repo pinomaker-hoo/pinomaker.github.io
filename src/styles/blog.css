@@ -156,6 +156,21 @@ a:focus-visible {
 
 .profile-links a:hover, .text-link:hover { text-decoration: underline; }
 
+.profile-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.85rem;
+  margin-top: 0.8rem;
+  color: var(--muted);
+  font-size: 0.83rem;
+  font-style: normal;
+}
+
+.profile-contact a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
 .intro-art {
   position: absolute;
   z-index: -1;
