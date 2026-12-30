@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="416" viewBox="0 0 800 416" role="img" aria-labelledby="workflow-title workflow-desc">
+<title id="workflow-title">바꾼 뒤 develop 파이프라인</title>
+<desc id="workflow-desc">변경 범위를 판정한 뒤 검사와 이미지 빌드를 병렬로 실행하고, 모두 성공하면 바뀐 서버를 병렬로 배포한 다음 알림을 보낸다.</desc>
+<style>
+:root{--paper:#fdfdfb;--ink:#22283b;--muted:#555e73;--line:#b9c2d6;--accent:#2449a8;--tint:#eaf0ff;--node:#ffffff}
+@media (prefers-color-scheme:dark){:root{--paper:#171a24;--ink:#edf0fa;--muted:#b0bbd5;--line:#4c5876;--accent:#abbeff;--tint:#253355;--node:#1f2433}}
+text{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;font-size:15px;fill:var(--ink)}
+.b{font-weight:700}.m{fill:var(--muted)}.a{fill:var(--accent);font-weight:700}.s{font-size:14px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;font-weight:700}
+.bg{fill:var(--paper)}.node{fill:var(--node);stroke:var(--muted);stroke-width:1.2}.foc{fill:var(--tint);stroke:var(--accent);stroke-width:1.8}
+.in{fill:none;stroke:var(--muted);stroke-width:1}
+.life{stroke:var(--line);stroke-width:1.2;stroke-dasharray:4 4}.tx{fill:var(--tint);stroke:var(--accent);stroke-width:1.2}
+.l{fill:none;stroke:var(--muted);stroke-width:1.5}.d{stroke-dasharray:6 4}.la{fill:none;stroke:var(--accent);stroke-width:1.8}
+.fr{fill:none;stroke:var(--line);stroke-width:1.2}.hm{fill:var(--muted)}.ha{fill:var(--accent)}
+</style>
+<defs><marker id="m" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path class="hm" d="M0 0 9 4 0 8z"/></marker><marker id="a" markerWidth="10" markerHeight="9" refX="9" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path class="ha" d="M0 0 10 4.5 0 9z"/></marker></defs>
+<rect class="bg" width="800" height="416" rx="8"/>
+<rect class="node" x="24" y="184" width="104" height="56" rx="6"/><text x="76.0" y="217.0" class="s" text-anchor="middle">변경 범위 판정</text>
+<rect class="fr" x="168" y="40" width="224" height="328" rx="6"/>
+<text x="280" y="28" class="s b" text-anchor="middle">병렬 검사·빌드</text>
+<rect class="node" x="184" y="56" width="192" height="36" rx="6"/><text x="280.0" y="79.0" class="s" text-anchor="middle">서버별 린트·유닛</text>
+<rect class="foc" x="184" y="108" width="192" height="36" rx="6"/><text x="280.0" y="131.0" class="s b" text-anchor="middle">E2E 1/3</text>
+<rect class="foc" x="184" y="160" width="192" height="36" rx="6"/><text x="280.0" y="183.0" class="s b" text-anchor="middle">E2E 2/3</text>
+<rect class="foc" x="184" y="212" width="192" height="36" rx="6"/><text x="280.0" y="235.0" class="s b" text-anchor="middle">E2E 3/3</text>
+<rect class="node" x="184" y="264" width="192" height="36" rx="6"/><text x="280.0" y="287.0" class="s" text-anchor="middle">채팅 E2E</text>
+<rect class="foc" x="184" y="316" width="192" height="36" rx="6"/><text x="280.0" y="339.0" class="s b" text-anchor="middle">메인 API·채팅 이미지 빌드</text>
+<path class="l" d="M128 212H167" marker-end="url(#m)"/>
+<path class="la" d="M392 212H471" marker-end="url(#a)"/>
+<text x="432" y="202" class="s a" text-anchor="middle">모두 성공</text>
+<rect class="fr" x="472" y="40" width="176" height="328" rx="6"/>
+<text x="560" y="28" class="s b" text-anchor="middle">병렬 배포</text>
+<rect class="node" x="488" y="60" width="144" height="36" rx="6"/><text x="560.0" y="83.0" class="s" text-anchor="middle">메인 API</text>
+<rect class="node" x="488" y="136" width="144" height="36" rx="6"/><text x="560.0" y="159.0" class="s" text-anchor="middle">채팅</text>
+<rect class="node" x="488" y="196" width="144" height="36" rx="6"/><text x="560.0" y="219.0" class="s" text-anchor="middle">배치</text>
+<rect class="node" x="488" y="256" width="144" height="36" rx="6"/><text x="560.0" y="279.0" class="s" text-anchor="middle">AI</text>
+<rect class="node" x="488" y="316" width="144" height="36" rx="6"/><text x="560.0" y="339.0" class="s" text-anchor="middle">모니터링</text>
+<path class="l d" d="M560 96V135" marker-end="url(#m)"/>
+<text x="570" y="120" class="s m" text-anchor="start">완료 후</text>
+<path class="l" d="M648 212H687" marker-end="url(#m)"/>
+<rect class="node" x="688" y="184" width="88" height="56" rx="6"/><text x="732.0" y="217.0" class="s" text-anchor="middle">배포 알림</text>
+<rect class="foc" x="168" y="383" width="24" height="14" rx="3"/>
+<text x="202" y="395" class="s m" text-anchor="start">새로 나누거나 앞으로 옮긴 스텝</text>
+<text x="472" y="395" class="s m" text-anchor="start">바뀌지 않은 서버는 건너뛴다</text>
+</svg>

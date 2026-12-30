@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="388" viewBox="0 0 800 388" role="img" aria-labelledby="before-title before-desc">
+<title id="before-title">Timeline of the old develop pipeline</title>
+<desc id="before-desc">The 716-second main API build and deploy starts only after the 1,037-second E2E tests, for a total of 1,775 seconds.</desc>
+<style>
+:root{--paper:#fdfdfb;--ink:#22283b;--muted:#555e73;--line:#b9c2d6;--accent:#2449a8;--tint:#eaf0ff;--node:#ffffff}
+@media (prefers-color-scheme:dark){:root{--paper:#171a24;--ink:#edf0fa;--muted:#b0bbd5;--line:#4c5876;--accent:#abbeff;--tint:#253355;--node:#1f2433}}
+text{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;font-size:15px;fill:var(--ink)}
+.b{font-weight:700}.m{fill:var(--muted)}.a{fill:var(--accent);font-weight:700}.s{font-size:14px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;font-weight:700}
+.bg{fill:var(--paper)}.node{fill:var(--node);stroke:var(--muted);stroke-width:1.2}.foc{fill:var(--tint);stroke:var(--accent);stroke-width:1.8}
+.in{fill:none;stroke:var(--muted);stroke-width:1}
+.life{stroke:var(--line);stroke-width:1.2;stroke-dasharray:4 4}.tx{fill:var(--tint);stroke:var(--accent);stroke-width:1.2}
+.l{fill:none;stroke:var(--muted);stroke-width:1.5}.d{stroke-dasharray:6 4}.la{fill:none;stroke:var(--accent);stroke-width:1.8}
+.fr{fill:none;stroke:var(--line);stroke-width:1.2}.hm{fill:var(--muted)}.ha{fill:var(--accent)}
+</style>
+<defs><marker id="m" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path class="hm" d="M0 0 9 4 0 8z"/></marker><marker id="a" markerWidth="10" markerHeight="9" refX="9" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path class="ha" d="M0 0 10 4.5 0 9z"/></marker></defs>
+<rect class="bg" width="800" height="388" rx="8"/>
+<line class="life" x1="175.3" y1="24" x2="175.3" y2="312"/>
+<line class="life" x1="521.0" y1="24" x2="521.0" y2="312"/>
+<line class="life" x1="759.7" y1="24" x2="759.7" y2="312"/>
+<text x="348.0" y="41" class="s b" text-anchor="middle">Stage 2: checks</text>
+<text x="640.3" y="41" class="s b" text-anchor="middle">Stage 3: deploy</text>
+<text x="156" y="79" class="s b" text-anchor="end">Detect changes</text>
+<rect class="foc" x="168.0" y="60" width="7.3" height="28" rx="3"/>
+<text x="183.3" y="79" class="s" text-anchor="start">22s</text>
+<text x="156" y="121" class="s" text-anchor="end">Lint</text>
+<rect class="node" x="175.3" y="102" width="149.0" height="28" rx="3"/>
+<text x="249.8" y="121" class="s" text-anchor="middle">447s</text>
+<text x="156" y="163" class="s" text-anchor="end">Unit tests</text>
+<rect class="node" x="175.3" y="144" width="89.3" height="28" rx="3"/>
+<text x="272.6" y="163" class="s" text-anchor="start">268s</text>
+<text x="156" y="205" class="s b" text-anchor="end">E2E tests</text>
+<rect class="foc" x="175.3" y="186" width="345.7" height="28" rx="3"/>
+<text x="348.1" y="205" class="s a" text-anchor="middle">1,037s</text>
+<text x="156" y="247" class="s b" text-anchor="end">Main API build, deploy</text>
+<rect class="foc" x="521.0" y="228" width="238.7" height="28" rx="3"/>
+<text x="640.3" y="247" class="s a" text-anchor="middle">716s</text>
+<text x="156" y="289" class="s" text-anchor="end">Batch deploy</text>
+<rect class="node" x="521.0" y="270" width="24.3" height="28" rx="3"/>
+<text x="553.3" y="289" class="s" text-anchor="start">73s</text>
+<text x="168" y="332" class="s m" text-anchor="end">0s</text>
+<text x="521.0" y="332" class="s m" text-anchor="middle">1,059s</text>
+<text x="759.7" y="332" class="s m" text-anchor="middle">1,775s</text>
+<rect class="foc" x="168" y="352" width="24" height="16" rx="3"/>
+<text x="202" y="365" class="s m" text-anchor="start">Steps that determine the total time</text>
+</svg>
