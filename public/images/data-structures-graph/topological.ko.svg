@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="240" viewBox="0 0 800 240" role="img" aria-labelledby="topological-title topological-desc">
+<title id="topological-title">작업의 선후 관계</title>
+<desc id="topological-desc">설치가 끝나면 린트와 빌드를 시작하고 빌드가 끝나면 테스트를 시작한다. 배포는 린트와 테스트를 모두 기다린다. 처음에는 대기 수가 0인 설치만 시작할 수 있다.</desc>
+<style>
+:root{--paper:#fdfdfb;--ink:#22283b;--muted:#555e73;--line:#b9c2d6;--accent:#2449a8;--tint:#eaf0ff;--node:#ffffff}
+@media (prefers-color-scheme:dark){:root{--paper:#171a24;--ink:#edf0fa;--muted:#b0bbd5;--line:#4c5876;--accent:#abbeff;--tint:#253355;--node:#1f2433}}
+text{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;font-size:15px;fill:var(--ink)}
+.b{font-weight:700}.m{fill:var(--muted)}.a{fill:var(--accent);font-weight:700}.s{font-size:14px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;font-weight:700}
+.bg{fill:var(--paper)}.node{fill:var(--node);stroke:var(--muted);stroke-width:1.2}.foc{fill:var(--tint);stroke:var(--accent);stroke-width:1.8}
+.in{fill:none;stroke:var(--muted);stroke-width:1}
+.life{stroke:var(--line);stroke-width:1.2;stroke-dasharray:4 4}.tx{fill:var(--tint);stroke:var(--accent);stroke-width:1.2}
+.l{fill:none;stroke:var(--muted);stroke-width:1.5}.d{stroke-dasharray:6 4}.la{fill:none;stroke:var(--accent);stroke-width:1.8}
+.fr{fill:none;stroke:var(--line);stroke-width:1.2}.hm{fill:var(--muted)}.ha{fill:var(--accent)}
+</style>
+<defs><marker id="m" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path class="hm" d="M0 0 9 4 0 8z"/></marker><marker id="a" markerWidth="10" markerHeight="9" refX="9" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path class="ha" d="M0 0 10 4.5 0 9z"/></marker></defs>
+<rect class="bg" width="800" height="240" rx="8"/>
+<rect class="foc" x="40" y="92" width="128" height="48" rx="4"/><text x="104.0" y="121.0" class="b" text-anchor="middle">설치</text>
+<rect class="node" x="232" y="40" width="128" height="48" rx="4"/><text x="296.0" y="69.0" class="b" text-anchor="middle">린트</text>
+<rect class="node" x="232" y="144" width="128" height="48" rx="4"/><text x="296.0" y="173.0" class="b" text-anchor="middle">빌드</text>
+<rect class="node" x="424" y="144" width="128" height="48" rx="4"/><text x="488.0" y="173.0" class="b" text-anchor="middle">테스트</text>
+<rect class="node" x="616" y="92" width="128" height="48" rx="4"/><text x="680.0" y="121.0" class="b" text-anchor="middle">배포</text>
+<path class="l" d="M168 106C200 106 200 64 231 64" marker-end="url(#m)"/>
+<path class="l" d="M168 126C200 126 200 168 231 168" marker-end="url(#m)"/>
+<path class="l" d="M360 168H423" marker-end="url(#m)"/>
+<path class="l" d="M360 64H560C592 64 584 106 615 106" marker-end="url(#m)"/>
+<path class="l" d="M552 168C584 168 584 126 615 126" marker-end="url(#m)"/>
+<text x="104" y="164" class="s a" text-anchor="middle">대기 0</text>
+<text x="296" y="112" class="m s" text-anchor="middle">대기 1</text>
+<text x="296" y="216" class="m s" text-anchor="middle">대기 1</text>
+<text x="488" y="216" class="m s" text-anchor="middle">대기 1</text>
+<text x="680" y="164" class="m s" text-anchor="middle">대기 2</text>
+</svg>
