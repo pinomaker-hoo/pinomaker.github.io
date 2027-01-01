@@ -72,9 +72,10 @@ const article = publishedAt && {
           <span>{blogName}</span>
         </a>
         <div class="header-controls">
-          <nav aria-label={english ? 'Main menu' : '주 메뉴'}>
+          <nav class="main-menu" aria-label={english ? 'Main menu' : '주 메뉴'}>
             <a href={`${home}archive/`}>{english ? 'Posts' : '글'}</a>
             <a href={`${home}#projects`}>{english ? 'Projects' : '프로젝트'}</a>
+            <a href={`${home}guestbook/`} aria-current={pagePath === 'guestbook/' ? 'page' : undefined}>{english ? 'Guestbook' : '방명록'}</a>
           </nav>
           {hasTranslation && (
             <nav class="language-switch" aria-label={english ? 'Language' : '언어'}>
@@ -89,10 +90,18 @@ const article = publishedAt && {
       <slot />
     </main>
     <footer class="container site-footer">
-      <a href={home}>{blogName}</a>
-      <span>Inhoo Kim</span>
+      <div class="footer-identity">
+        <a href={home}>{blogName}</a>
+        <span>{author}</span>
+      </div>
+      <dl class="visit-counts" aria-label={english ? 'Visitors' : '방문자'} data-visit-counts>
+        <div><dt>{english ? 'Today' : '오늘 방문자'}</dt><dd data-today>—</dd></div>
+        <div><dt>{english ? 'Total' : '누적 방문자'}</dt><dd data-total>—</dd></div>
+      </dl>
     </footer>
     <script>
+      import { updateVisitCounts } from '../lib/community';
+
       const preferenceKey = 'pinomaker-language';
       let savedLanguage: string | null = null;
       try {
@@ -112,13 +121,21 @@ const article = publishedAt && {
       });
 
       const englishHome = document.body.dataset.defaultEnglish;
+      let redirecting = false;
       if (englishHome) {
         const browserLocale = new Intl.Locale(navigator.language);
         const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
         const prefersKorean = browserLocale.language === 'ko' || browserLocale.region === 'KR' || timeZone === 'Asia/Seoul';
         if (savedLanguage === 'en' || (savedLanguage !== 'ko' && !prefersKorean)) {
+          redirecting = true;
           window.location.replace(englishHome + window.location.search + window.location.hash);
         }
+      }
+      if (!redirecting) {
+        void updateVisitCounts();
+        window.addEventListener('pageshow', (event) => {
+          if (event.persisted) void updateVisitCounts();
+        });
       }
     </script>
   </body>

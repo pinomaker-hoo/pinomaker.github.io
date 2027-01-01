@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import BlogLayout from '../layouts/BlogLayout.astro';
 import { categoryLabel, formatDate, localPath, type Language } from '../lib/language';
 import type { Post } from '../lib/posts';
+import CommunityMessages from './CommunityMessages.astro';
 
 interface Props {
   post: Post;
@@ -34,5 +35,6 @@ const english = language === 'en';
         {tags.map((tag) => <li>#{tag}</li>)}
       </ul>
     )}
+    <CommunityMessages language={language} thread={`post:${post.id}`} />
   </article>
 </BlogLayout>

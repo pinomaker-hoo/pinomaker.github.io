@@ -1,0 +1,194 @@
+---
+import { communityApi } from '../lib/community';
+import type { Language } from '../lib/language';
+
+interface Props {
+  language: Language;
+  thread: string;
+}
+
+const { language, thread } = Astro.props;
+const english = language === 'en';
+const guestbook = thread === 'guestbook';
+const heading = guestbook ? (english ? 'Guestbook' : '방명록') : (english ? 'Comments' : '댓글');
+const Heading = guestbook ? 'h1' : 'h2';
+---
+
+<section class:list={['community', { 'community-guestbook': guestbook }]} aria-labelledby="community-heading" data-thread={thread}>
+  <Heading id="community-heading">{heading}</Heading>
+  {communityApi ? (
+    <>
+      <form hidden>
+        <label for="community-name">{english ? 'Nickname' : '닉네임'}</label>
+        <input id="community-name" name="name" type="text" autocomplete="nickname" required maxlength="40" />
+        <label for="community-body">{english ? 'Message' : '내용'}</label>
+        <textarea id="community-body" name="body" required maxlength="2000" rows="4" aria-describedby="community-public"></textarea>
+        <p id="community-public" class="community-hint">{english ? 'Your nickname and message will be public.' : '닉네임과 내용은 공개됩니다.'}</p>
+        <button type="submit">{guestbook ? (english ? 'Sign guestbook' : '방명록 남기기') : (english ? 'Post comment' : '댓글 남기기')}</button>
+        <p class="community-status" data-submit-status role="status"></p>
+      </form>
+      <p class="community-status" data-load-status role="status"></p>
+      <ul class="community-messages" aria-label={heading}></ul>
+      <button class="community-more" data-more type="button" hidden>{english ? 'Load older messages' : '이전 글 더 보기'}</button>
+      <noscript><p>{english ? 'Enable JavaScript to read or leave a message.' : '글을 읽거나 남기려면 JavaScript를 켜 주세요.'}</p></noscript>
+    </>
+  ) : (
+    <p class="community-status">{english ? 'This section is currently unavailable.' : '현재 이 기능을 이용할 수 없습니다.'}</p>
+  )}
+</section>
+
+<script>
+  import { communityApi } from '../lib/community';
+
+  interface Message {
+    id: number;
+    name: string;
+    body: string;
+    createdAt: string;
+  }
+
+  function start(section: HTMLElement) {
+    const thread = section.dataset.thread;
+    const form = section.querySelector('form');
+    const list = section.querySelector('ul');
+    const more = section.querySelector<HTMLButtonElement>('[data-more]');
+    const loadStatus = section.querySelector('[data-load-status]');
+    const submitStatus = section.querySelector('[data-submit-status]');
+    const submit = form?.querySelector('button');
+    const name = form?.querySelector('input');
+    const body = form?.querySelector('textarea');
+    if (!thread || !form || !list || !more || !loadStatus || !submitStatus || !submit || !name || !body) return;
+
+    const language = document.documentElement.lang;
+    const copy = language === 'en' ? {
+      loading: 'Loading messages…',
+      loadFailed: 'Could not load messages.',
+      more: 'Load older messages',
+      retry: 'Try again',
+      empty: 'No messages yet.',
+      sending: 'Posting…',
+      sent: 'Message posted.',
+      submitFailed: 'Could not post the message. Please try again.',
+      tooMany: 'Too many messages. Try again in a minute.',
+    } : {
+      loading: '글을 불러오는 중입니다…',
+      loadFailed: '글을 불러오지 못했습니다.',
+      more: '이전 글 더 보기',
+      retry: '다시 시도',
+      empty: '아직 남겨진 글이 없습니다.',
+      sending: '등록 중입니다…',
+      sent: '글을 등록했습니다.',
+      submitFailed: '등록하지 못했습니다. 다시 시도해 주세요.',
+      tooMany: '잠시 후 다시 등록해 주세요.',
+    };
+    const date = new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeZone: 'Asia/Seoul' });
+    const endpoint = `${communityApi}/messages`;
+    const displayed = new Set<number>();
+    let cursor: number | null = null;
+    let requestId: string | undefined;
+
+    function render(message: Message) {
+      if (displayed.has(message.id)) return null;
+
+      const item = document.createElement('li');
+      const heading = document.createElement('div');
+      heading.className = 'community-message-heading';
+      const author = document.createElement('strong');
+      author.textContent = message.name;
+      const time = document.createElement('time');
+      time.dateTime = message.createdAt;
+      time.textContent = date.format(new Date(message.createdAt));
+      heading.append(author, time);
+
+      const text = document.createElement('p');
+      text.textContent = message.body;
+      item.append(heading, text);
+      displayed.add(message.id);
+      return item;
+    }
+
+    const load = async () => {
+      more.disabled = true;
+      loadStatus.textContent = copy.loading;
+      const params = new URLSearchParams({ thread });
+      if (cursor !== null) params.set('before', String(cursor));
+
+      try {
+        const response = await fetch(`${endpoint}?${params}`, { signal: AbortSignal.timeout(10_000) });
+        if (!response.ok) throw new Error('Could not load messages');
+
+        const page: { messages: Message[]; nextCursor: number | null } = await response.json();
+        for (const message of page.messages) {
+          const item = render(message);
+          if (item) list.append(item);
+        }
+        cursor = page.nextCursor;
+        more.textContent = copy.more;
+        more.hidden = cursor === null;
+        loadStatus.textContent = displayed.size ? '' : copy.empty;
+      } catch {
+        loadStatus.textContent = copy.loadFailed;
+        more.textContent = copy.retry;
+        more.hidden = false;
+      } finally {
+        more.disabled = false;
+      }
+    };
+
+    form.addEventListener('input', () => {
+      requestId = undefined;
+      submitStatus.textContent = '';
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (submit.disabled) return;
+
+      const nickname = name.value.trim();
+      const messageBody = body.value.trim();
+      if (!nickname || !messageBody) {
+        const field = nickname ? body : name;
+        field.value = '';
+        field.reportValidity();
+        return;
+      }
+
+      submit.disabled = true;
+      name.readOnly = true;
+      body.readOnly = true;
+      submitStatus.textContent = copy.sending;
+      try {
+        requestId ??= crypto.randomUUID();
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ thread, requestId, name: nickname, body: messageBody }),
+          signal: AbortSignal.timeout(10_000),
+        });
+        if (!response.ok) {
+          submitStatus.textContent = response.status === 429 ? copy.tooMany : copy.submitFailed;
+          return;
+        }
+
+        const item = render(await response.json());
+        if (item) list.prepend(item);
+        if (loadStatus.textContent === copy.empty) loadStatus.textContent = '';
+        body.value = '';
+        requestId = undefined;
+        submitStatus.textContent = copy.sent;
+      } catch {
+        submitStatus.textContent = copy.submitFailed;
+      } finally {
+        submit.disabled = false;
+        name.readOnly = false;
+        body.readOnly = false;
+      }
+    });
+
+    more.addEventListener('click', load);
+    form.hidden = false;
+    void load();
+  }
+
+  if (communityApi) document.querySelectorAll<HTMLElement>('[data-thread]').forEach(start);
+</script>
