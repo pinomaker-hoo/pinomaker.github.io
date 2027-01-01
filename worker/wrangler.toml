@@ -13,11 +13,6 @@ database_name = "pinomaker-blog-community"
 database_id = "e5fccc79-363e-410e-9cd4-b6ff0a7a3899"
 
 [[ratelimits]]
-name = "MESSAGE_LIMIT"
-namespace_id = "17801"
-simple = { limit = 5, period = 60 }
-
-[[ratelimits]]
 name = "VISIT_LIMIT"
 namespace_id = "17802"
 simple = { limit = 60, period = 60 }

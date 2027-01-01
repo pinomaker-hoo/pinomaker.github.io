@@ -478,84 +478,11 @@ a:focus-visible {
 .community h1 { font-size: clamp(2rem, 5vw, 3rem); }
 .community h2 { font-size: 1.4rem; }
 
-.community form {
-  padding: clamp(1rem, 4vw, 1.4rem);
-  border: 1px solid var(--line);
-  border-radius: 0.65rem;
-}
-
-.community label {
-  display: block;
-  margin-bottom: 0.25rem;
-  font-size: 0.9rem;
-  font-weight: 650;
-}
-
-.community :is(input, textarea, button) { font: inherit; }
-
-.community :is(input, textarea) {
-  display: block;
-  width: 100%;
-  padding: 0.45rem 0.65rem;
-  border: 1px solid var(--line);
-  border-radius: 0.4rem;
-  background: var(--background);
-  color: var(--ink);
-}
-
-.community input { max-width: 22rem; margin-bottom: 0.9rem; }
-.community textarea { resize: vertical; }
-
-.community :is(input, textarea, button):focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.community button {
-  padding: 0.4rem 0.85rem;
-  border: 1px solid transparent;
-  border-radius: 0.4rem;
-  background: var(--accent);
-  color: var(--background);
-  cursor: pointer;
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-.community button:disabled { opacity: 0.65; cursor: progress; }
-
-.community .community-more {
-  margin-top: 1rem;
-  border-color: var(--line);
-  background: var(--background);
-  color: var(--accent);
-}
-
-.community-hint, .community-status {
+.community-status {
   margin: 0.6rem 0;
   color: var(--muted);
   font-size: 0.85rem;
 }
-
-.community-status:empty { margin: 0; }
-
-.community-messages {
-  margin: 1rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.community-messages li { padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
-.community-messages p { margin: 0.25rem 0 0; white-space: pre-wrap; }
-
-.community-message-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.15rem 0.65rem;
-}
-
-.community-message-heading time { color: var(--muted); font-size: 0.82rem; }
 
 @media (max-width: 660px) {
   .header-inner { min-height: 60px; }

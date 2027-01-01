@@ -1,0 +1,40 @@
+---
+import type { Language } from '../lib/language';
+
+interface Props {
+  term: string;
+  language: Language;
+}
+
+const { term, language } = Astro.props;
+const english = language === 'en';
+const categoryId = import.meta.env.PUBLIC_GISCUS_CATEGORY_ID?.trim();
+---
+
+{categoryId ? (
+  <>
+    <div class="giscus"></div>
+    <script
+      is:inline
+      src="https://giscus.app/client.js"
+      data-repo="pinomaker-hoo/pinomaker.github.io"
+      data-repo-id="R_kgDOWmc5fg"
+      data-category="Announcements"
+      data-category-id={categoryId}
+      data-mapping="specific"
+      data-term={term}
+      data-strict="1"
+      data-reactions-enabled="0"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme="preferred_color_scheme"
+      data-lang={language}
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async
+    ></script>
+    <noscript><p class="community-status">{english ? 'Enable JavaScript to use GitHub Discussions.' : 'GitHub 토론을 이용하려면 JavaScript를 켜 주세요.'}</p></noscript>
+  </>
+) : (
+  <p class="community-status">{english ? 'GitHub Discussions is being set up.' : 'GitHub 토론을 설정 중입니다.'}</p>
+)}

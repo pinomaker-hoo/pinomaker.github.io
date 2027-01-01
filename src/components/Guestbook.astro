@@ -1,7 +1,7 @@
 ---
 import BlogLayout from '../layouts/BlogLayout.astro';
 import type { Language } from '../lib/language';
-import GuestbookMessages from './GuestbookMessages.astro';
+import GitHubDiscussion from './GitHubDiscussion.astro';
 
 interface Props {
   language: Language;
@@ -17,5 +17,8 @@ const english = language === 'en';
   language={language}
   pagePath="guestbook/"
 >
-  <GuestbookMessages language={language} />
+  <section class="community community-guestbook" aria-labelledby="guestbook-heading">
+    <h1 id="guestbook-heading">{english ? 'Guestbook' : '방명록'}</h1>
+    <GitHubDiscussion term="Guestbook" language={language} />
+  </section>
 </BlogLayout>

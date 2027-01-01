@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import BlogLayout from '../layouts/BlogLayout.astro';
 import { categoryLabel, formatDate, localPath, type Language } from '../lib/language';
 import type { Post } from '../lib/posts';
-import GitHubComments from './GitHubComments.astro';
+import GitHubDiscussion from './GitHubDiscussion.astro';
 import PostViews from './PostViews.astro';
 
 interface Props {
@@ -39,6 +39,9 @@ const english = language === 'en';
         {tags.map((tag) => <li>#{tag}</li>)}
       </ul>
     )}
-    <GitHubComments slug={post.id} language={language} />
+    <section class="community" aria-labelledby="comments-heading">
+      <h2 id="comments-heading">{english ? 'Comments' : '댓글'}</h2>
+      <GitHubDiscussion term={`posts/${post.id}/`} language={language} />
+    </section>
   </article>
 </BlogLayout>

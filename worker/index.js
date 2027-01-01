@@ -1,7 +1,6 @@
 const postSlugPattern = /^[a-z0-9-]{1,160}$/;
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const dayFormatter = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul', dateStyle: 'short' });
-const pageSize = 20;
 const maxRequestBytes = 16_384;
 
 function failure(status) {
@@ -35,45 +34,6 @@ async function readJson(request) {
 async function withinLimit(limiter, request) {
   const key = request.headers.get('CF-Connecting-IP') ?? 'local';
   return (await limiter.limit({ key })).success;
-}
-
-async function listMessages(db, search) {
-  const thread = search.get('thread') ?? '';
-  const cursor = search.get('before');
-  const before = cursor === null ? Number.MAX_SAFE_INTEGER : Number(cursor);
-  if (thread !== 'guestbook' || !Number.isSafeInteger(before) || before <= 0) return failure(400);
-
-  const { results } = await db.prepare(`
-    SELECT id, name, body, created_at AS createdAt
-    FROM messages WHERE thread = ? AND id < ? ORDER BY id DESC LIMIT ?
-  `).bind(thread, before, pageSize + 1).all();
-  const messages = results.slice(0, pageSize);
-  const nextCursor = results.length > pageSize ? messages.at(-1).id : null;
-  return Response.json({ messages, nextCursor });
-}
-
-async function addMessage(request, env) {
-  const input = await readJson(request);
-  const { thread, requestId } = input ?? {};
-  const name = typeof input?.name === 'string' ? input.name.trim() : '';
-  const body = typeof input?.body === 'string' ? input.body.trim() : '';
-  if (thread !== 'guestbook' ||
-      typeof requestId !== 'string' || !uuidPattern.test(requestId) ||
-      !name || name.length > 40 || !body || body.length > 2000) {
-    return failure(400);
-  }
-  if (!await withinLimit(env.MESSAGE_LIMIT, request)) return failure(429);
-
-  const [, { results: [message] }] = await env.DB.batch([
-    env.DB.prepare(`
-      INSERT INTO messages (thread, request_id, name, body, created_at) VALUES (?, ?, ?, ?, ?)
-      ON CONFLICT (thread, request_id) DO NOTHING
-    `).bind(thread, requestId, name, body, new Date().toISOString()),
-    env.DB.prepare(`
-      SELECT id, name, body, created_at AS createdAt FROM messages WHERE thread = ? AND request_id = ?
-    `).bind(thread, requestId),
-  ]);
-  return Response.json(message);
 }
 
 async function visitCounts(request, env) {
@@ -117,13 +77,11 @@ async function postViews(request, env, slug) {
 }
 
 async function route(request, env, url) {
-  if (url.pathname !== '/messages' && url.pathname !== '/visits' && url.pathname !== '/views') return failure(404);
+  if (url.pathname !== '/visits' && url.pathname !== '/views') return failure(404);
   if (request.method === 'OPTIONS') return failure(204);
   if (request.method !== 'GET' && request.method !== 'POST') return failure(405);
   if (url.pathname === '/visits') return visitCounts(request, env);
-  if (url.pathname === '/views') return postViews(request, env, url.searchParams.get('slug'));
-  if (request.method === 'POST') return addMessage(request, env);
-  return listMessages(env.DB, url.searchParams);
+  return postViews(request, env, url.searchParams.get('slug'));
 }
 
 export default {
