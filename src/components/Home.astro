@@ -2,6 +2,7 @@
 import BlogLayout from '../layouts/BlogLayout.astro';
 import PostList from './PostList.astro';
 import TopicLinks from './TopicLinks.astro';
+import VisitCounts from './VisitCounts.astro';
 import { localPath, type Language } from '../lib/language';
 import { getPosts } from '../lib/posts';
 
@@ -67,6 +68,7 @@ const projects = [
         <span>{english ? 'Seoul, South Korea' : '대한민국 서울'}</span>
         <a href="mailto:inhoo987654321@gmail.com">inhoo987654321@gmail.com</a>
       </address>
+      <VisitCounts language={language} class="intro-visits" />
     </div>
     <div class="intro-art" aria-hidden="true">
       <span class="orbit orbit-outer"></span>

@@ -15,10 +15,8 @@ function browserId() {
 }
 
 export async function updateVisitCounts() {
-  const counter = document.querySelector<HTMLElement>('[data-visit-counts]');
-  const today = counter?.querySelector('[data-today]');
-  const total = counter?.querySelector('[data-total]');
-  if (!communityApi || !counter || !today || !total) return;
+  const counters = document.querySelectorAll('[data-visit-counts]');
+  if (!communityApi || !counters.length) return;
 
   try {
     const id = navigator.locks ? await navigator.locks.request('pinomaker-visitor', browserId) : browserId();
@@ -38,8 +36,12 @@ export async function updateVisitCounts() {
     if (!Number.isSafeInteger(counts.today) || !Number.isSafeInteger(counts.total)) return;
 
     const format = new Intl.NumberFormat(document.documentElement.lang);
-    today.textContent = format.format(counts.today);
-    total.textContent = format.format(counts.total);
+    counters.forEach((counter) => {
+      const today = counter.querySelector('[data-today]');
+      const total = counter.querySelector('[data-total]');
+      if (today) today.textContent = format.format(counts.today);
+      if (total) total.textContent = format.format(counts.total);
+    });
   } catch {
     // Keep the placeholder visible when counts cannot be loaded.
   }

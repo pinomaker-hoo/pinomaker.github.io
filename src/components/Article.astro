@@ -3,7 +3,8 @@ import { render } from 'astro:content';
 import BlogLayout from '../layouts/BlogLayout.astro';
 import { categoryLabel, formatDate, localPath, type Language } from '../lib/language';
 import type { Post } from '../lib/posts';
-import CommunityMessages from './CommunityMessages.astro';
+import GitHubComments from './GitHubComments.astro';
+import PostViews from './PostViews.astro';
 
 interface Props {
   post: Post;
@@ -21,8 +22,11 @@ const english = language === 'en';
   <article class="article">
     <a class="back-link" href={localPath(language, 'archive/')}>{english ? '← All posts' : '← 글 목록'}</a>
     <header class="article-heading">
-      <time datetime={pubDate.toISOString()}>{formatDate(pubDate, language)}</time>
-      {category && <span class="article-category">{categoryLabel(category, language)}</span>}
+      <div class="article-meta">
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate, language)}</time>
+        {category && <span class="article-category">{categoryLabel(category, language)}</span>}
+        <PostViews slug={post.id} language={language} />
+      </div>
       <h1>{title}</h1>
       {tistoryId === undefined && <p>{description}</p>}
       {english && <p class="translation-note">Machine-translated from Korean. Code samples are preserved.</p>}
@@ -35,6 +39,6 @@ const english = language === 'en';
         {tags.map((tag) => <li>#{tag}</li>)}
       </ul>
     )}
-    <CommunityMessages language={language} thread={`post:${post.id}`} />
+    <GitHubComments slug={post.id} language={language} />
   </article>
 </BlogLayout>

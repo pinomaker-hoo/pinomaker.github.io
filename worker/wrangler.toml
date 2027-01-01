@@ -22,5 +22,10 @@ name = "VISIT_LIMIT"
 namespace_id = "17802"
 simple = { limit = 60, period = 60 }
 
+[[ratelimits]]
+name = "VIEW_LIMIT"
+namespace_id = "17803"
+simple = { limit = 60, period = 60 }
+
 [triggers]
 crons = ["0 16 * * *"]

@@ -1,4 +1,4 @@
-const threadPattern = /^(guestbook|post:[a-z0-9-]{1,160})$/;
+const postSlugPattern = /^[a-z0-9-]{1,160}$/;
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const dayFormatter = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul', dateStyle: 'short' });
 const pageSize = 20;
@@ -41,7 +41,7 @@ async function listMessages(db, search) {
   const thread = search.get('thread') ?? '';
   const cursor = search.get('before');
   const before = cursor === null ? Number.MAX_SAFE_INTEGER : Number(cursor);
-  if (!threadPattern.test(thread) || !Number.isSafeInteger(before) || before <= 0) return failure(400);
+  if (thread !== 'guestbook' || !Number.isSafeInteger(before) || before <= 0) return failure(400);
 
   const { results } = await db.prepare(`
     SELECT id, name, body, created_at AS createdAt
@@ -57,7 +57,7 @@ async function addMessage(request, env) {
   const { thread, requestId } = input ?? {};
   const name = typeof input?.name === 'string' ? input.name.trim() : '';
   const body = typeof input?.body === 'string' ? input.body.trim() : '';
-  if (typeof thread !== 'string' || !threadPattern.test(thread) ||
+  if (thread !== 'guestbook' ||
       typeof requestId !== 'string' || !uuidPattern.test(requestId) ||
       !name || name.length > 40 || !body || body.length > 2000) {
     return failure(400);
@@ -99,11 +99,29 @@ async function visitCounts(request, env) {
   return Response.json(updatedCounts);
 }
 
+async function postViews(request, env, slug) {
+  if (!slug || !postSlugPattern.test(slug)) return failure(400);
+
+  if (request.method === 'GET') {
+    const views = await env.DB.prepare('SELECT count FROM post_view_counts WHERE slug = ?').bind(slug).first('count');
+    return Response.json({ views: views ?? 0 });
+  }
+
+  if (!await withinLimit(env.VIEW_LIMIT, request)) return failure(429);
+  const views = await env.DB.prepare(`
+    INSERT INTO post_view_counts (slug, count) VALUES (?, 1)
+    ON CONFLICT (slug) DO UPDATE SET count = count + 1
+    RETURNING count
+  `).bind(slug).first('count');
+  return Response.json({ views });
+}
+
 async function route(request, env, url) {
-  if (url.pathname !== '/messages' && url.pathname !== '/visits') return failure(404);
+  if (url.pathname !== '/messages' && url.pathname !== '/visits' && url.pathname !== '/views') return failure(404);
   if (request.method === 'OPTIONS') return failure(204);
   if (request.method !== 'GET' && request.method !== 'POST') return failure(405);
   if (url.pathname === '/visits') return visitCounts(request, env);
+  if (url.pathname === '/views') return postViews(request, env, url.searchParams.get('slug'));
   if (request.method === 'POST') return addMessage(request, env);
   return listMessages(env.DB, url.searchParams);
 }

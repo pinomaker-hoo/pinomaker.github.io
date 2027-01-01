@@ -172,6 +172,12 @@ a:focus-visible {
   text-underline-offset: 0.2em;
 }
 
+.visit-counts.intro-visits {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+
 .intro-art {
   position: absolute;
   z-index: -1;
@@ -376,10 +382,18 @@ a:focus-visible {
 
 .article-heading p { margin: 0.65rem 0 0; color: var(--muted); }
 
-.article-category {
-  margin-inline-start: 0.75rem;
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.75rem;
   color: var(--muted);
   font-size: 0.85rem;
+}
+
+.article-views strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .article-tags {

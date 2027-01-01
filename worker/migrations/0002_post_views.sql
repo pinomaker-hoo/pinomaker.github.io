@@ -1,0 +1,4 @@
+CREATE TABLE post_view_counts (
+  slug TEXT PRIMARY KEY NOT NULL,
+  count INTEGER NOT NULL
+) WITHOUT ROWID;

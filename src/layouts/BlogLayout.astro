@@ -1,5 +1,6 @@
 ---
 import '../styles/blog.css';
+import VisitCounts from '../components/VisitCounts.astro';
 import { localPath, type Language } from '../lib/language';
 
 interface Props {
@@ -94,10 +95,7 @@ const article = publishedAt && {
         <a href={home}>{blogName}</a>
         <span>{author}</span>
       </div>
-      <dl class="visit-counts" aria-label={english ? 'Visitors' : '방문자'} data-visit-counts>
-        <div><dt>{english ? 'Today' : '오늘 방문자'}</dt><dd data-today>—</dd></div>
-        <div><dt>{english ? 'Total' : '누적 방문자'}</dt><dd data-total>—</dd></div>
-      </dl>
+      <VisitCounts language={language} />
     </footer>
     <script>
       import { updateVisitCounts } from '../lib/community';

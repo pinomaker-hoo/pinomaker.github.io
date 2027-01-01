@@ -4,18 +4,15 @@ import type { Language } from '../lib/language';
 
 interface Props {
   language: Language;
-  thread: string;
 }
 
-const { language, thread } = Astro.props;
+const { language } = Astro.props;
 const english = language === 'en';
-const guestbook = thread === 'guestbook';
-const heading = guestbook ? (english ? 'Guestbook' : '방명록') : (english ? 'Comments' : '댓글');
-const Heading = guestbook ? 'h1' : 'h2';
+const heading = english ? 'Guestbook' : '방명록';
 ---
 
-<section class:list={['community', { 'community-guestbook': guestbook }]} aria-labelledby="community-heading" data-thread={thread}>
-  <Heading id="community-heading">{heading}</Heading>
+<section class="community community-guestbook" aria-labelledby="community-heading" data-guestbook>
+  <h1 id="community-heading">{heading}</h1>
   {communityApi ? (
     <>
       <form hidden>
@@ -24,7 +21,7 @@ const Heading = guestbook ? 'h1' : 'h2';
         <label for="community-body">{english ? 'Message' : '내용'}</label>
         <textarea id="community-body" name="body" required maxlength="2000" rows="4" aria-describedby="community-public"></textarea>
         <p id="community-public" class="community-hint">{english ? 'Your nickname and message will be public.' : '닉네임과 내용은 공개됩니다.'}</p>
-        <button type="submit">{guestbook ? (english ? 'Sign guestbook' : '방명록 남기기') : (english ? 'Post comment' : '댓글 남기기')}</button>
+        <button type="submit">{english ? 'Sign guestbook' : '방명록 남기기'}</button>
         <p class="community-status" data-submit-status role="status"></p>
       </form>
       <p class="community-status" data-load-status role="status"></p>
@@ -48,7 +45,6 @@ const Heading = guestbook ? 'h1' : 'h2';
   }
 
   function start(section: HTMLElement) {
-    const thread = section.dataset.thread;
     const form = section.querySelector('form');
     const list = section.querySelector('ul');
     const more = section.querySelector<HTMLButtonElement>('[data-more]');
@@ -57,7 +53,7 @@ const Heading = guestbook ? 'h1' : 'h2';
     const submit = form?.querySelector('button');
     const name = form?.querySelector('input');
     const body = form?.querySelector('textarea');
-    if (!thread || !form || !list || !more || !loadStatus || !submitStatus || !submit || !name || !body) return;
+    if (!form || !list || !more || !loadStatus || !submitStatus || !submit || !name || !body) return;
 
     const language = document.documentElement.lang;
     const copy = language === 'en' ? {
@@ -83,6 +79,7 @@ const Heading = guestbook ? 'h1' : 'h2';
     };
     const date = new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeZone: 'Asia/Seoul' });
     const endpoint = `${communityApi}/messages`;
+    const thread = 'guestbook';
     const displayed = new Set<number>();
     let cursor: number | null = null;
     let requestId: string | undefined;
@@ -190,5 +187,6 @@ const Heading = guestbook ? 'h1' : 'h2';
     void load();
   }
 
-  if (communityApi) document.querySelectorAll<HTMLElement>('[data-thread]').forEach(start);
+  const guestbook = document.querySelector<HTMLElement>('[data-guestbook]');
+  if (communityApi && guestbook) start(guestbook);
 </script>

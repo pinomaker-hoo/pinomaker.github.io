@@ -19,6 +19,7 @@ jobs:
       - uses: withastro/action@v6
         env:
           PUBLIC_COMMUNITY_API_URL: ${{ vars.PUBLIC_COMMUNITY_API_URL }}
+          PUBLIC_GISCUS_CATEGORY_ID: ${{ vars.PUBLIC_GISCUS_CATEGORY_ID }}
         with:
           node-version: 24
 

@@ -1,0 +1,16 @@
+---
+import type { Language } from '../lib/language';
+
+interface Props {
+  language: Language;
+  class?: string;
+}
+
+const { language, class: className } = Astro.props;
+const english = language === 'en';
+---
+
+<dl class:list={['visit-counts', className]} aria-label={english ? 'Visitors' : '방문자'} data-visit-counts>
+  <div><dt>{english ? 'Today’s visitors' : '오늘 방문자'}</dt><dd data-today>—</dd></div>
+  <div><dt>{english ? 'Total visitors' : '누적 방문자'}</dt><dd data-total>—</dd></div>
+</dl>

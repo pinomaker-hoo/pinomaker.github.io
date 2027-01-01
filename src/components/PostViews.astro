@@ -1,0 +1,46 @@
+---
+import type { Language } from '../lib/language';
+
+interface Props {
+  slug: string;
+  language: Language;
+}
+
+const { slug, language } = Astro.props;
+---
+
+<span class="article-views">
+  {language === 'en' ? 'Views' : '조회수'} <strong data-post-views={slug}>—</strong>
+</span>
+
+<script>
+  import { communityApi } from '../lib/community';
+
+  async function showViews() {
+    const counter = document.querySelector<HTMLElement>('[data-post-views]');
+    if (!communityApi || !counter?.dataset.postViews) return;
+
+    const params = new URLSearchParams({ slug: counter.dataset.postViews });
+    const endpoint = `${communityApi}/views?${params}`;
+    try {
+      const recorded = await fetch(endpoint, {
+        method: 'POST',
+        signal: AbortSignal.timeout(10_000),
+      }).catch(() => null);
+      const response = recorded?.ok ? recorded : await fetch(endpoint, { signal: AbortSignal.timeout(10_000) });
+      if (!response.ok) return;
+
+      const { views } = await response.json();
+      if (Number.isSafeInteger(views) && views >= 0) {
+        counter.textContent = new Intl.NumberFormat(document.documentElement.lang).format(views);
+      }
+    } catch {
+      // Keep the placeholder visible while the counter is unavailable.
+    }
+  }
+
+  void showViews();
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) void showViews();
+  });
+</script>
