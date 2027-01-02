@@ -13,7 +13,7 @@ interface Props {
 }
 
 const { post, language, hasTranslation } = Astro.props;
-const { title, description, pubDate, category, tags, tistoryId } = post.data;
+const { title, description, pubDate, category, tags, tistoryId, source } = post.data;
 const { Content } = await render(post);
 const english = language === 'en';
 ---
@@ -29,7 +29,13 @@ const english = language === 'en';
       </div>
       <h1>{title}</h1>
       {tistoryId === undefined && <p>{description}</p>}
-      {english && <p class="translation-note">Machine-translated from Korean. Code samples are preserved.</p>}
+      {source ? (
+        <p class="translation-note">
+          {english ? 'Original article' : '원문'} <a href={source.url}>{source.title}</a>
+          {' · '}{source.author}{' · '}{source.publisher}{' · '}
+          <time datetime={source.pubDate.toISOString()}>{formatDate(source.pubDate, language)}</time>
+        </p>
+      ) : english && <p class="translation-note">Machine-translated from Korean. Code samples are preserved.</p>}
     </header>
     <div class="prose">
       <Content />

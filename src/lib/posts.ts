@@ -11,6 +11,7 @@ export const topics = [
   { slug: 'devops', ko: 'DevOps', en: 'DevOps', prefix: 'DevOps' },
   { slug: 'language', ko: '프로그래밍 언어', en: 'Programming languages', prefix: 'Language' },
   { slug: 'life', ko: '일상과 독서', en: 'Life and reading', prefix: 'Life Log' },
+  { slug: 'translations', ko: '외국 번역', en: 'Translation notes', prefix: '외국 번역' },
 ];
 
 export async function getPosts(language: Language) {

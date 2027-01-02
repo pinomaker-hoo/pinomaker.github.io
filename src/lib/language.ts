@@ -16,6 +16,7 @@ const englishCategories: Record<string, string> = {
   자료구조: 'Data structures',
   기타: 'Other',
   독서: 'Reading',
+  '외국 번역': 'Translation notes',
 };
 
 export function categoryLabel(category: string, language: Language) {

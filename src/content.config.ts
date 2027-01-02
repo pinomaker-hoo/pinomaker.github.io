@@ -9,6 +9,13 @@ const postSchema = z.object({
   category: z.string().optional(),
   tags: z.array(z.string()).optional(),
   tistoryId: z.number().int().positive().optional(),
+  source: z.object({
+    title: z.string(),
+    author: z.string(),
+    publisher: z.string(),
+    pubDate: z.coerce.date(),
+    url: z.url(),
+  }).optional(),
 });
 
 const posts = defineCollection({
